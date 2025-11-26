@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acesso às Planilhas - URE CAIEIRAS</title>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: #333;
+        }
+
+        .login-container {
+            background-color: #fff;
+            padding: 30px 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 380px;
+            text-align: center;
+        }
+
+        .logo {
+            max-width: 150px;
+            height: auto;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            color: #004d99;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .input-group input[type="email"],
+        .input-group input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 1em;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+            margin-top: 10px;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: #eee;
+            margin: 25px 0;
+        }
+
+        .cadastro-link a {
+            color: #28a745;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        .cadastro-link a:hover {
+            text-decoration: underline;
+        }
+
+        .error-message {
+            color: #dc3545;
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 15px;
+            display: none;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <img src="https://i.ibb.co/dscRg9Ms/LOGO-URE-CAIEIRAS-2-1.png" alt="Logo URE CAIEIRAS" class="logo">
+        
+        <h2>GESTÃO DE TAREFAS</h2>
+        
+        <form id="loginForm">
+            <div class="input-group">
+                <label for="email">E-mail (Conta Gmail):</label>
+                <input type="email" id="email" name="email" required placeholder="seu.email@gmail.com">
+            </div>
+            
+            <div class="input-group">
+                <label for="password">Senha:</label>
+                <input type="password" id="password" name="password" required placeholder="Sua senha">
+            </div>
+            
+            <button type="submit">Entrar</button>
+            
+            <p id="errorMessage" class="error-message"></p>
+        </form>
+
+        <hr>
+
+        <p class="cadastro-link">
+            <a href="https://forms.gle/x9mW5rKmBt7g4B9cA">Cadastro de acesso para uso das planilhas a partir de contas Gmail</a>
+            </p>
+    </div>
+
+    <script>
+        // Mapeamento dos usuários: Chave é o EMAIL, o Valor é um OBJETO contendo a SENHA e o URL.
+        const users = {
+            // Usuario 1
+            'login1@email.com': { 
+                password: 'senhaA', // Senha específica para o login1
+                url: 'https://docs.google.com/spreadsheets/d/1MI0x0K0R4KMQWrbwgFfpHEMz7w6JSiTNPfRaeX91ZO0/edit?usp=sharing'
+            },
+            // Usuario 2
+            'login2@email.com': {
+                password: 'senhaB', // Senha específica para o login2
+                url: 'https://docs.google.com/spreadsheets/d/1Q_Hq65bFmYiL05bYtC9k1Dv_cpbFLfJBXFwvQ-l-Vcg/edit?usp=sharing'
+            },
+            // Usuario 3
+            'login3@email.com': {
+                password: 'senhaC', // Senha específica para o login3
+                url: 'https://docs.google.com/spreadsheets/d/1bkaNDGgW3qv8OLa0d2nK0kfM6WUQTHgAYLZUstwN6Pc/edit?usp=sharing'
+            },
+            // Usuario 4
+            'login4@email.com': {
+                password: 'senhaD', // Senha específica para o login4
+                url: 'https://docs.google.com/spreadsheets/d/1FP9io1LT1q8FY_VZr07EqygJoVGTEsEZ5vppiodQmSU/edit?usp=sharing'
+            }
+            // Para adicionar um 5º, continue a lista com vírgula.
+        };
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value.trim().toLowerCase();
+            const password = document.getElementById('password').value.trim();
+            const errorMessage = document.getElementById('errorMessage');
+            
+            errorMessage.style.display = 'none';
+
+            // 1. Verifica se o EMAIL existe no objeto 'users'
+            if (users.hasOwnProperty(email)) {
+                const userData = users[email]; // Pega os dados (senha e url)
+                
+                // 2. Compara a senha digitada com a senha específica daquele usuário
+                if (password === userData.password) {
+                    // Login bem-sucedido!
+                    alert(`Login efetuado! Redirecionando para a planilha de ${email}...`);
+                    window.location.href = userData.url; // Redireciona para o URL específico
+                } else {
+                    // Senha incorreta
+                    errorMessage.textContent = 'Senha incorreta para este usuário. Tente novamente.';
+                    errorMessage.style.display = 'block';
+                }
+            } else {
+                // Email não encontrado
+                errorMessage.textContent = 'E-mail não cadastrado. Tente novamente ou cadastre-se.';
+                errorMessage.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
